@@ -3,9 +3,8 @@
 <head>
 <title>AJC Item Site</title>
 <link rel="icon" href="/favicon.ico">
-<style>body,html{margin:0;width:100%;height:100%}@font-face{font-family:CCDigitalDelivery;font-weight:700;src:local('CCDigitalDelivery'),url(/CCDigitalDelivery.woff) format('woff')}body{background:url(/background.jpg) no-repeat fixed;background-size:cover;background-position:center bottom}#lastupdated{position:relative}#updatedate{position:absolute;bottom:-10px;left:10px;z-index:1000;font-size:16px;font-family:CCDigitalDelivery;color:#fff;text-decoration-line:underline;text-decoration-style:dotted}#creditscorner{position:relative}#credits{position:absolute;bottom:10px;right:10px;z-index:1000}#contentFrame{position:absolute;top:0;left:0;width:100%;height:100%}.tippy-box[data-theme~=AJ]{background-color:#efeadc;color:#684a26;font-family:CCDigitalDelivery}.tippy-box[data-theme~=AJ][data-placement^=top]>.tippy-arrow::before{border-top-color:#efeadc}.tippy-box[data-theme~=AJ][data-placement^=bottom]>.tippy-arrow::before{border-bottom-color:#efeadc}.tippy-box[data-theme~=AJ][data-placement^=left]>.tippy-arrow::before{border-left-color:#efeadc}.tippy-box[data-theme~=AJ][data-placement^=right]>.tippy-arrow::before{border-right-color:#efeadc}.tippy-content{text-align:center}</style>
-</head>
-<body>
+<link rel="stylesheet" href="index.css">
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
 <script src="https://unpkg.com/@popperjs/core@2/dist/umd/popper.min.js"></script>
 <script src="https://unpkg.com/tippy.js@6/dist/tippy-bundle.umd.js"></script>
 <div id='"lastupdated"'>
@@ -15,60 +14,9 @@
 <img id="credits" src="Mellow.png" data-tippy-content="CSS by PhosphorescentBloom<br>Maintained by Tortellini<br>Thanks to PhosphorescentBloom and Medic; James and Due for the help; and the original programmer(s) of this site<br><br>This site is not affliated with WildWorks, Animal Jam Classic, or any AJC fan group/server and is maintained by one person <small>(hi)</small> for the Animal Jam Classic community">
 </div>
 <script>tippy("[data-tippy-content]",{theme:"AJ",allowHTML:!0})</script>
-<iframe id="contentFrame" frameborder="0" allowfullscreen="" srcdoc='<html><head><base href="." target="_top">
-    <meta charset="utf-8">
-    <style>
-        html { box-sizing: border-box;}
-        *, *:before, *:after { margin: 0; padding: 0; box-sizing: inherit; }
-        body {margin: 10px 10px 10px 10px;}
-        canvas {background: rgba(0, 0, 0, .50); padding: 10px; border-radius: 30px;}
-        label {color: white; font-size: 25px; font-family: TikiIsland;}
-        #history img { margin: 5px; background: rgba(0,0,0,.50); padding: 10px; border-radius: 30px;}
-        #history { display: inline; align-content: center;}
-        #scroll {height: calc(100vh - 250px); overflow: auto; margin-left: auto; margin-right: auto;}
-        textarea { margin-top: -64px; border-radius: 30px; padding: 20px; font-family: sans-serif; width: 265px; margin-top: 10px; height: 110px; font-size: 14px; resize: none;}
-        form {display: block;}
-        button {font-size: 20px; border-radius: 30px; padding-left: 10px; padding-right: 10px; background: white; border: 3px solid rgba(255, 255, 255, 0.5); font-family: TikiIsland; width: 85px; cursor: pointer;}
-        button:hover {background: grey;}
-        input[type="text"], #autocomplete {height: 30px; border-radius: 30px; padding-left: 10px; padding-right: 10px;font-size: 16px; margin-left: 20px; width: 165px; text-align: center; font-family: sans-serif; background-color: rgba(255, 255, 255);}
-        select[type="text"] {height: 30px; border-radius: 30px; padding-left: 10px; padding-right: 10px;font-size: 16px; margin-left: 20px; width: 165px; text-align: center; font-family: sans-serif; background-color: rgba(255, 255, 255);}
-        input[type="submit"] {height: 30px; border-radius: 30px; padding-left: 10px; padding-right: 10px;font-size: 20px; margin-left: 20px; width: 100px; text-align: center; font-family: TikiIsland; background-color: rgba(255, 255, 255);}
-        #gobutton {background: white; cursor: pointer;}
-        #gobutton:hover {background: grey;}
-        .cSlider {cursor: pointer;}
-        #layering {cursor: pointer;}
-        #colorLayerPicker {cursor: pointer;}
-        #colorbutton {width: 300px;}
-        #itemtext {width: 300px}
-        #autocomplete {width: 500px;}
-        .back {background: rgba(0, 0, 0, .50); padding: 10px; border-radius: 30px; margin-right: 10px; margin-bottom: 10px; display: inline-block;}
-        .back1 {background: rgba(0, 0, 0, .50); display: inline-block; padding: 13px; border-radius: 30px;}
-        .back, .back1 {height: 125px; text-align: center;}
-        .top {background: rgba(0, 0, 0, .50); padding: 10px; border-radius: 30px; margin-bottom: 15px; margin-top: 10px; display: inline-block; text-align: center;}
-        #color {margin-left: 5px; margin-right: 5px; color: rgba(255, 255, 255); font-family: TikiIsland;}
-        #colorslider {margin-top: 10px;}
-        #c1, #c2, #c3, #c4 {display: inline-block; width: 100px;}
-        #bottom {background: rgba(0, 0, 0, .50); padding: 10px; border-radius: 30px; margin-top: 10px; display: inline-block; height: 190px; float: left; margin-right: 10px;}
-        button[onclick] {width: 150px;}
-        input[type="number"] {height: 30px; text-align: center; font-weight: bold; font-size: 20px; padding: 10px; border: 1px solid black; color: white; -moz-appearance: textfield; background: #7B3947; border-radius: 30px;}
-        input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button {-webkit-appearance: none; margin: 0;}
-        #boxes {width: 300px; height: 100px; overflow: auto; background-image: radial-gradient( circle farthest-corner at 92.3% 71.5%,  rgba(227,119,162,0.5) 0%, rgba(246,172,125,0.5) 90% ); resize: both;}
-        .box {display: inline-block; width: 40px; background: black; color: white; font-size: 20px; cursor: pointer; padding-top: 10px; padding-bottom: 10px; transition: transform .1s; font-family: TikiIsland;}
-        .box2 {display: inline-block; width: 40px; background: black; color: black; font-size: 20px; cursor: pointer; padding-top: 10px; padding-bottom: 10px; transition: transform .1s; font-family: TikiIsland;}
-        .box:hover {transform: scale(1.2);}
-        .box2:hover {transform: scale(1.2);}
-        #palettebar, #opencloseheader {width: 100%; color: white; padding-top: 5px; padding-bottom: 5px; box-shadow: 3px 5px 10px rgba(0,0,0,0.5); position: relative; z-index: 1; background-image: radial-gradient( circle farthest-corner at 92.3% 71.5%,  rgba(227,119,162,1) 0%, rgba(246,172,125,1) 90% ); font-family: tikiisland}
-        #palettebar {cursor: pointer;}
-        #opencloseheader {cursor: move;}
-        #openclose {position: absolute; z-index: 2; box-shadow: 3px 5px 10px rgba(0,0,0,0.5);}
-        @font-face {font-family: &#39;TikiIsland&#39;; font-style: normal; font-weight: 400; src: local(&#39;TikiIsland&#39;), local(&#39;TikiIsland-Regular&#39;), url(/Tiki-Island.woff) format(&#39;woff&#39;);}
-        @font-face {font-family: &#39;CCDigitalDelivery&#39;; font-weight: bold; src: local(&#39;CCDigitalDelivery&#39;), url(/CCDigitalDelivery.woff) format(&#39;woff&#39;);}
-    </style>
-    <link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css">
 </head>
+
 <body>
-
-
 <div id="bottom">
     <div><textarea name="quickIn" placeholder="Animal|Animation|Item|Color
 
@@ -246,9 +194,9 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
             <option value="1224">Rainbow Raccoon</option>
         </datalist>
         <script>
-            const input = document.getElementById(&#39;preset&#39;);
-            input.addEventListener(&#39;focus&#39;, function() {
-            this.setAttribute(&#39;autocomplete&#39;, &#39;off&#39;); 
+            const input = document.getElementById('preset');
+            input.addEventListener('focus', function() {
+            this.setAttribute('autocomplete', 'off'); 
             });
         </script>
         <br>
@@ -314,12 +262,12 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
         "lastColor":-1,
         "blendColor":0
     };
-    $("#animate").on(&#39;click&#39;, function () {
+    $("#animate").on('click', function () {
         animating = ! animating;
         tick(0);
     })
     $("#colorLayerPicker").append("<option>" + theLayer + "</option>");
-    c = document.getElementById(&#39;canvas&#39;);
+    c = document.getElementById('canvas');
     var oReq = new XMLHttpRequest();
     oReq.open("GET", "/globalPalette", true);
     oReq.responseType="blob";
@@ -334,14 +282,14 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
         reader.readAsArrayBuffer(blob);
     }
     var lastColor = -1;
-    $("#colorLayerPicker").on(&#39;change&#39;, function () {
+    $("#colorLayerPicker").on('change', function () {
         theLayer = $("#colorLayerPicker").val();
         color = _layers[theLayer].c;
         lastColor = color;
         updateSliderVals();
     });
     var maxLayer = theLayer;
-    $("#quickGo").on(&#39;click&#39;, function () {
+    $("#quickGo").on('click', function () {
         var quickList = $("#quickIn").val().split("\n");
         _layers = [];
         theLayer = 1;
@@ -373,7 +321,7 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
             var layerId = _layers[i].accLa;
             var color = _layers[i].c;
             var l = _layers[i].l;
-            let url = &#39;/iconLayer/&#39; + avatarId + &#39;-&#39; + categoryId + &#39;-&#39; + layerId;
+            let url = '/iconLayer/' + avatarId + '-' + categoryId + '-' + layerId;
             let myL = l;
             let myColor = color;
             $.getJSON(url, function (d) {
@@ -386,22 +334,22 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
         }
         setTimeout(function () { paint(0) }, 300);
     }
-    $("#printAnimation").on(&#39;click&#39;, function () {
+    $("#printAnimation").on('click', function () {
       animating = false;
       print = 1;
       frame = 0;
       animating = true;
       tick(0);
     });
-    $("form").on(&#39;submit&#39;, function () {
+    $("form").on('submit', function () {
         print = 0;
         error("");
         var f = $(this);
-        var layerId = $("input[name=&#39;layerId&#39;]", f).val();
-        var categoryId = $("select[name=&#39;categoryId&#39;]", f).val();
-        var avatarId = $("select[name=&#39;avatarId&#39;]", f).val();
-        var color = $("input[name=&#39;color&#39;]", f).val();
-        var layering = $("input[name=&#39;layering&#39;]", f).get(0).checked;
+        var layerId = $("input[name='layerId']", f).val();
+        var categoryId = $("select[name='categoryId']", f).val();
+        var avatarId = $("select[name='avatarId']", f).val();
+        var color = $("input[name='color']", f).val();
+        var layering = $("input[name='layering']", f).get(0).checked;
         if (layering) {
             maxLayer+=1;
             theLayer = maxLayer;
@@ -428,7 +376,7 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
         lastColor = color;
         $("#color").html(color);
         updateSliderVals();
-        let url = &#39;/iconLayer/&#39; + avatarId + &#39;-&#39; + categoryId + &#39;-&#39; + layerId;
+        let url = '/iconLayer/' + avatarId + '-' + categoryId + '-' + layerId;
         if (lastUrl !== -1) {
             copyToHistory([avatarId, categoryId, layerId, color, $("#autocomplete").val()]);
         }
@@ -485,7 +433,7 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
             document.getElementById("c4").style.color = "white";
         }
     }
-    $(".cSlider").on(&#39;change&#39;, function () {
+    $(".cSlider").on('change', function () {
         color = ($("#c1").val() << 24 | $("#c2").val() << 16 | $("#c3").val() << 8 | $("#c4").val()) >>> 0;
         lastColor = color;
         updateSliderVals();
@@ -519,10 +467,10 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
         if (lastTick == 0) { lastTick = t};
         if (t - lastTick >= msPerTick  && animating && _layers[theLayer].o !== undefined) {
         if (print == 1) {
-            var canvasData = canvas.toDataURL(&#39;image/png&#39;);
+            var canvasData = canvas.toDataURL('image/png');
             framelist.push({
             data: canvasData,
-            filename: &#39;frame&#39; + frame + &#39;.png&#39;
+            filename: 'frame' + frame + '.png'
             });
 
              frameprocess();
@@ -547,7 +495,7 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
 
         while (framelist.length > 0) {
         var item = framelist.shift();
-        var link = document.createElement(&#39;a&#39;);
+        var link = document.createElement('a');
         link.href = item.data;
         link.download = item.filename;
         document.body.appendChild(link);
@@ -564,7 +512,7 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
         var _loc5_ = false;
         var _loc6_ = 0;
         calcBounds();
-        ctx = c.getContext(&#39;2d&#39;);
+        ctx = c.getContext('2d');
         id = ctx.getImageData(0,0,c.width, c.height);
         idBack = ctx.getImageData(0,0,c.width, c.height);
         if(param3 && _layers[0] != null) {
@@ -1078,7 +1026,7 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
     var items;
     var itemMap = {};
     /* Auto complete / item information */
-    $.getJSON(&#39;items.json&#39;, function(itemJson) {
+    $.getJSON('items.json', function(itemJson) {
         items = itemJson;
         var ik = Object.keys(items);
         for (let keyI in ik) {
@@ -1108,12 +1056,12 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
                     item = items[itemMap[ui.item.label]];
                     var layering = $("#layering").get(0).checked;
                     if (!layering) {
-                        $("select[name=&#39;avatarId&#39;]").val(1);
-                        $("select[name=&#39;categoryId&#39;]").val(25);
+                        $("select[name='avatarId']").val(1);
+                        $("select[name='categoryId']").val(25);
                     }
-                    $("input[name=&#39;layerId&#39;]").val(item.layerDefId);
-                    $("input[name=&#39;color&#39;]").val(item.colors);
-                    $("input[type=&#39;submit&#39;]").trigger(&#39;click&#39;);
+                    $("input[name='layerId']").val(item.layerDefId);
+                    $("input[name='color']").val(item.colors);
+                    $("input[type='submit']").trigger('click');
                     setTimeout(function () {
                         $("#autocomplete").select();
                     }, 300);
@@ -1150,7 +1098,7 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
       visibilityType.style.visibility = "hidden";
     };
     document.getElementById("openclose").style.visibility = "hidden"
-    var palette = [&#39;#793647&#39;, &#39;#762626&#39;, &#39;#8b4c2b&#39;, &#39;#9c8726&#39;, &#39;#426b31&#39;, &#39;#346851&#39;, &#39;#396573&#39;, &#39;#263876&#39;, &#39;#463779&#39;, &#39;#61316c&#39;, &#39;#5c2e39&#39;, &#39;#563520&#39;, &#39;#6a4e31&#39;, &#39;#6c643a&#39;, &#39;#565a36&#39;, &#39;#4b6351&#39;, &#39;#33415e&#39;, &#39;#3d3443&#39;, &#39;#591d1d&#39;, &#39;#6d7164&#39;, &#39;#c5647d&#39;, &#39;#be4b4b&#39;, &#39;#e08654&#39;, &#39;#fadb4d&#39;, &#39;#73ae5a&#39;, &#39;#5eab89&#39;, &#39;#67a8bb&#39;, &#39;#4b66be&#39;, &#39;#7b66c6&#39;, &#39;#a05aaf&#39;, &#39;#965264&#39;, &#39;#8c5c3d&#39;, &#39;#ad8459&#39;, &#39;#b1a669&#39;, &#39;#8f9560&#39;, &#39;#82a58b&#39;, &#39;#5c6f99&#39;, &#39;#675a70&#39;, &#39;#903838&#39;, &#39;#b8bdab&#39;, &#39;#ee94ac&#39;, &#39;#ed8383&#39;, &#39;#ffb48a&#39;, &#39;#ffec95&#39;, &#39;#a8de90&#39;, &#39;#95dbbd&#39;, &#39;#98d4e6&#39;, &#39;#839bed&#39;, &#39;#a895ef&#39;, &#39;#d190e0&#39;, &#39;#cd8f9f&#39;, &#39;#ca9d80&#39;, &#39;#ddb890&#39;, &#39;#ded39b&#39;, &#39;#c5ca9a&#39;, &#39;#afd1b9&#39;, &#39;#95a7cf&#39;, &#39;#a89bb0&#39;, &#39;#ce7c7c&#39;, &#39;#d7dcca&#39;, &#39;#8b8a68&#39;, &#39;#82727d&#39;, &#39;#69838b&#39;, &#39;#1a1a1a&#39;, &#39;#666666&#39;, &#39;#b3b3b3&#39;, &#39;#987b35&#39;, &#39;#80421e&#39;, &#39;#07050c&#39;, &#39;#eb6923&#39;, &#39;#26632d&#39;, &#39;#805912&#39;, &#39;#20d998&#39;, &#39;#d9cd20&#39;, &#39;#080905&#39;, &#39;#070a08&#39;, &#39;#1c6075&#39;, &#39;#060507&#39;, &#39;#090303&#39;, &#39;#0b0b0a&#39;, &#39;#e7e5b4&#39;, &#39;#dac2d3&#39;, &#39;#b6dce7&#39;, &#39;#333333&#39;, &#39;#808080&#39;, &#39;#cccccc&#39;, &#39;#f7cd66&#39;, &#39;#ce723e&#39;, &#39;#612f25&#39;, &#39;#100911&#39;, &#39;#34944f&#39;, &#39;#eea621&#39;, &#39;#944c22&#39;, &#39;#ee555d&#39;, &#39;#eb5ba1&#39;, &#39;#0d100e&#39;, &#39;#2098d9&#39;, &#39;#e13a74&#39;, &#39;#0e0505&#39;, &#39;#82d92b&#39;, &#39;#faf8ca&#39;, &#39;#eed8e6&#39;, &#39;#cceff9&#39;, &#39;#4d4d4d&#39;, &#39;#999999&#39;, &#39;#e6e6e6&#39;, &#39;#ffe4a1&#39;, &#39;#fca575&#39;, &#39;#e1654c&#39;, &#39;#140e16&#39;, &#39;#8fdc9f&#39;, &#39;#ffb870&#39;, &#39;#ffd040&#39;, &#39;#8c1414&#39;, &#39;#f589bd&#39;, &#39;#4b87bf&#39;, &#39;#4ac3e8&#39;, &#39;#45ae53&#39;, &#39;#d32626&#39;, &#39;#151614&#39;, &#39;#853e3e&#39;, &#39;#854b3e&#39;, &#39;#85593e&#39;, &#39;#85633e&#39;, &#39;#85713e&#39;, &#39;#857d3e&#39;, &#39;#84853e&#39;, &#39;#77853e&#39;, &#39;#63853e&#39;, &#39;#3e8565&#39;, &#39;#3e857f&#39;, &#39;#3e7285&#39;, &#39;#3e4e85&#39;, &#39;#403e85&#39;, &#39;#4d3e85&#39;, &#39;#5c3e85&#39;, &#39;#693e85&#39;, &#39;#783e85&#39;, &#39;#853e70&#39;, &#39;#853e5a&#39;, &#39;#b96161&#39;, &#39;#b97161&#39;, &#39;#b98261&#39;, &#39;#b99061&#39;, &#39;#b9a161&#39;, &#39;#b9af61&#39;, &#39;#b8b961&#39;, &#39;#a8b961&#39;, &#39;#8fb961&#39;, &#39;#61b993&#39;, &#39;#61b9b2&#39;, &#39;#61a2b9&#39;, &#39;#6175b9&#39;, &#39;#6461b9&#39;, &#39;#7461b9&#39;, &#39;#8761b9&#39;, &#39;#9761b9&#39;, &#39;#a961b9&#39;, &#39;#b9619f&#39;, &#39;#b96184&#39;, &#39;#de9e9e&#39;, &#39;#dea99e&#39;, &#39;#deb59e&#39;, &#39;#debf9e&#39;, &#39;#decc9e&#39;, &#39;#ded69e&#39;, &#39;#dcde9e&#39;, &#39;#d1de9e&#39;, &#39;#bfde9e&#39;, &#39;#9edec2&#39;, &#39;#9eded9&#39;, &#39;#9ecdde&#39;, &#39;#9eacde&#39;, &#39;#9f9ede&#39;, &#39;#ab9ede&#39;, &#39;#b99ede&#39;, &#39;#c49ede&#39;, &#39;#d29ede&#39;, &#39;#de9ecb&#39;, &#39;#de9eb7&#39;, &#39;#705555&#39;, &#39;#705a55&#39;, &#39;#706155&#39;, &#39;#706355&#39;, &#39;#706955&#39;, &#39;#706e55&#39;, &#39;#707055&#39;, &#39;#6b7055&#39;, &#39;#637055&#39;, &#39;#557065&#39;, &#39;#55706f&#39;, &#39;#556970&#39;, &#39;#555b70&#39;, &#39;#565570&#39;, &#39;#5b5570&#39;, &#39;#615570&#39;, &#39;#655570&#39;, &#39;#6b5570&#39;, &#39;#705569&#39;, &#39;#705561&#39;, &#39;#a07e7e&#39;, &#39;#a0847e&#39;, &#39;#a08c7e&#39;, &#39;#a0907e&#39;, &#39;#a0977e&#39;, &#39;#a09c7e&#39;, &#39;#a0a07e&#39;, &#39;#99a07e&#39;, &#39;#90a07e&#39;, &#39;#7ea092&#39;, &#39;#7ea09e&#39;, &#39;#7e97a0&#39;, &#39;#7e86a0&#39;, &#39;#7f7ea0&#39;, &#39;#857ea0&#39;, &#39;#8d7ea0&#39;, &#39;#937ea0&#39;, &#39;#997ea0&#39;, &#39;#a07e96&#39;, &#39;#a07e8c&#39;, &#39;#cbb2b2&#39;, &#39;#cbb7b2&#39;, &#39;#cbbcb2&#39;, &#39;#cbbeb2&#39;, &#39;#cbc3b2&#39;, &#39;#cbc7b2&#39;, &#39;#cbcbb2&#39;, &#39;#c6cbb2&#39;, &#39;#becbb2&#39;, &#39;#b2cbc1&#39;, &#39;#b2cbc8&#39;, &#39;#b2c3cb&#39;, &#39;#b2b8cb&#39;, &#39;#b3b2cb&#39;, &#39;#b7b2cb&#39;, &#39;#bdb2cb&#39;, &#39;#c1b2cb&#39;, &#39;#c6b2cb&#39;, &#39;#cbb2c3&#39;, &#39;#cbb2bc&#39;, &#39;#d34242&#39;, &#39;#d57740&#39;, &#39;#e9ce2c&#39;, &#39;#75c054&#39;, &#39;#4bc993&#39;, &#39;#62b4cc&#39;, &#39;#4264d3&#39;, &#39;#7b60da&#39;, &#39;#ae54c1&#39;, &#39;#0b180b&#39;, &#39;#0e1812&#39;, &#39;#0d1717&#39;, &#39;#0d0e15&#39;, &#39;#110c15&#39;, &#39;#000000&#39;, &#39;#ffffff&#39;];
+    var palette = ['#793647', '#762626', '#8b4c2b', '#9c8726', '#426b31', '#346851', '#396573', '#263876', '#463779', '#61316c', '#5c2e39', '#563520', '#6a4e31', '#6c643a', '#565a36', '#4b6351', '#33415e', '#3d3443', '#591d1d', '#6d7164', '#c5647d', '#be4b4b', '#e08654', '#fadb4d', '#73ae5a', '#5eab89', '#67a8bb', '#4b66be', '#7b66c6', '#a05aaf', '#965264', '#8c5c3d', '#ad8459', '#b1a669', '#8f9560', '#82a58b', '#5c6f99', '#675a70', '#903838', '#b8bdab', '#ee94ac', '#ed8383', '#ffb48a', '#ffec95', '#a8de90', '#95dbbd', '#98d4e6', '#839bed', '#a895ef', '#d190e0', '#cd8f9f', '#ca9d80', '#ddb890', '#ded39b', '#c5ca9a', '#afd1b9', '#95a7cf', '#a89bb0', '#ce7c7c', '#d7dcca', '#8b8a68', '#82727d', '#69838b', '#1a1a1a', '#666666', '#b3b3b3', '#987b35', '#80421e', '#07050c', '#eb6923', '#26632d', '#805912', '#20d998', '#d9cd20', '#080905', '#070a08', '#1c6075', '#060507', '#090303', '#0b0b0a', '#e7e5b4', '#dac2d3', '#b6dce7', '#333333', '#808080', '#cccccc', '#f7cd66', '#ce723e', '#612f25', '#100911', '#34944f', '#eea621', '#944c22', '#ee555d', '#eb5ba1', '#0d100e', '#2098d9', '#e13a74', '#0e0505', '#82d92b', '#faf8ca', '#eed8e6', '#cceff9', '#4d4d4d', '#999999', '#e6e6e6', '#ffe4a1', '#fca575', '#e1654c', '#140e16', '#8fdc9f', '#ffb870', '#ffd040', '#8c1414', '#f589bd', '#4b87bf', '#4ac3e8', '#45ae53', '#d32626', '#151614', '#853e3e', '#854b3e', '#85593e', '#85633e', '#85713e', '#857d3e', '#84853e', '#77853e', '#63853e', '#3e8565', '#3e857f', '#3e7285', '#3e4e85', '#403e85', '#4d3e85', '#5c3e85', '#693e85', '#783e85', '#853e70', '#853e5a', '#b96161', '#b97161', '#b98261', '#b99061', '#b9a161', '#b9af61', '#b8b961', '#a8b961', '#8fb961', '#61b993', '#61b9b2', '#61a2b9', '#6175b9', '#6461b9', '#7461b9', '#8761b9', '#9761b9', '#a961b9', '#b9619f', '#b96184', '#de9e9e', '#dea99e', '#deb59e', '#debf9e', '#decc9e', '#ded69e', '#dcde9e', '#d1de9e', '#bfde9e', '#9edec2', '#9eded9', '#9ecdde', '#9eacde', '#9f9ede', '#ab9ede', '#b99ede', '#c49ede', '#d29ede', '#de9ecb', '#de9eb7', '#705555', '#705a55', '#706155', '#706355', '#706955', '#706e55', '#707055', '#6b7055', '#637055', '#557065', '#55706f', '#556970', '#555b70', '#565570', '#5b5570', '#615570', '#655570', '#6b5570', '#705569', '#705561', '#a07e7e', '#a0847e', '#a08c7e', '#a0907e', '#a0977e', '#a09c7e', '#a0a07e', '#99a07e', '#90a07e', '#7ea092', '#7ea09e', '#7e97a0', '#7e86a0', '#7f7ea0', '#857ea0', '#8d7ea0', '#937ea0', '#997ea0', '#a07e96', '#a07e8c', '#cbb2b2', '#cbb7b2', '#cbbcb2', '#cbbeb2', '#cbc3b2', '#cbc7b2', '#cbcbb2', '#c6cbb2', '#becbb2', '#b2cbc1', '#b2cbc8', '#b2c3cb', '#b2b8cb', '#b3b2cb', '#b7b2cb', '#bdb2cb', '#c1b2cb', '#c6b2cb', '#cbb2c3', '#cbb2bc', '#d34242', '#d57740', '#e9ce2c', '#75c054', '#4bc993', '#62b4cc', '#4264d3', '#7b60da', '#ae54c1', '#0b180b', '#0e1812', '#0d1717', '#0d0e15', '#110c15', '#000000', '#ffffff'];
     var loopAgain;
     for (loopAgain = 0; loopAgain <= 255; loopAgain++) {
         var addBox = document.getElementById("boxes");
@@ -1213,4 +1161,4 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
     }
     }
       </script>
-<ul id="ui-id-1" tabindex="0" class="ui-menu ui-widget ui-widget-content ui-autocomplete ui-front" style="display: none;"></ul><div role="status" aria-live="assertive" aria-relevant="additions" class="ui-helper-hidden-accessible"></div></body></html>'></iframe>
+<ul id="ui-id-1" tabindex="0" class="ui-menu ui-widget ui-widget-content ui-autocomplete ui-front" style="display: none;"></ul><div role="status" aria-live="assertive" aria-relevant="additions" class="ui-helper-hidden-accessible"></div></body></html>

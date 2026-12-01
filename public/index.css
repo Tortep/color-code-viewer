@@ -1,0 +1,339 @@
+        body,
+        html {
+        	margin: 0;
+        	height: 100%
+        }
+        @font-face {
+        	font-family: CCDigitalDelivery;
+        	font-weight: 700;
+        	src: local('CCDigitalDelivery'), url(/CCDigitalDelivery.woff) format('woff')
+        }
+        body {
+        	background: url(/background.jpg) no-repeat fixed;
+        	background-size: cover;
+        	background-position: center bottom
+        }
+        #lastupdated {
+        	position: relative
+        }
+        #updatedate {
+        	position: absolute;
+        	bottom: 5px;
+        	left: 10px;
+        	z-index: 1000;
+        	font-size: 16px;
+        	font-family: CCDigitalDelivery;
+        	color: #fff;
+        	text-decoration-line: underline;
+        	text-decoration-style: dotted
+        }
+        #creditscorner {
+        	position: relative
+        }
+        #credits {
+        	position: absolute;
+        	bottom: 10px;
+        	right: 10px;
+        	z-index: 1000
+        }
+        #contentFrame {
+        	position: absolute;
+        	top: 0;
+        	left: 0;
+        	width: 100%;
+        	height: 100%
+        }
+        .tippy-box[data-theme~=AJ] {
+        	background-color: #efeadc;
+        	color: #684a26;
+        	font-family: CCDigitalDelivery
+        }
+        .tippy-box[data-theme~=AJ][data-placement^=top]>.tippy-arrow::before {
+        	border-top-color: #efeadc
+        }
+        .tippy-box[data-theme~=AJ][data-placement^=bottom]>.tippy-arrow::before {
+        	border-bottom-color: #efeadc
+        }
+        .tippy-box[data-theme~=AJ][data-placement^=left]>.tippy-arrow::before {
+        	border-left-color: #efeadc
+        }
+        .tippy-box[data-theme~=AJ][data-placement^=right]>.tippy-arrow::before {
+        	border-right-color: #efeadc
+        }
+        .tippy-content {
+        	text-align: center
+        }
+        html {
+        	box-sizing: border-box;
+        }
+        *,
+        *:before,
+        *:after {
+        	margin: 0;
+        	padding: 0;
+        	box-sizing: inherit;
+        }
+        body {
+        	padding: 10px 10px 10px 10px;
+        }
+        canvas {
+        	background: rgba(0, 0, 0, .50);
+        	padding: 10px;
+        	border-radius: 30px;
+        }
+        label {
+        	color: white;
+        	font-size: 25px;
+        	font-family: TikiIsland;
+        }
+        #history img {
+        	margin: 5px;
+        	background: rgba(0, 0, 0, .50);
+        	padding: 10px;
+        	border-radius: 30px;
+        }
+        #history {
+        	display: inline;
+        	align-content: center;
+        }
+        #scroll {
+        	height: calc(100vh - 250px);
+        	overflow: auto;
+        	margin-left: auto;
+        	margin-right: auto;
+        }
+        textarea {
+        	margin-top: -64px;
+        	border-radius: 30px;
+        	padding: 20px;
+        	font-family: sans-serif;
+        	width: 265px;
+        	margin-top: 10px;
+        	height: 110px;
+        	font-size: 14px;
+        	resize: none;
+        }
+        form {
+        	display: block;
+        }
+        button {
+        	font-size: 20px;
+        	border-radius: 30px;
+        	padding-left: 10px;
+        	padding-right: 10px;
+        	background: white;
+        	border: 3px solid rgba(255, 255, 255, 0.5);
+        	font-family: TikiIsland;
+        	width: 85px;
+        	cursor: pointer;
+        }
+        button:hover {
+        	background: grey;
+        }
+        input[type="text"],
+        #autocomplete {
+        	height: 30px;
+        	border-radius: 30px;
+        	padding-left: 10px;
+        	padding-right: 10px;
+        	font-size: 16px;
+        	margin-left: 20px;
+        	width: 165px;
+        	text-align: center;
+        	font-family: sans-serif;
+        	background-color: rgba(255, 255, 255);
+        }
+        select[type="text"] {
+        	height: 30px;
+        	border-radius: 30px;
+        	padding-left: 10px;
+        	padding-right: 10px;
+        	font-size: 16px;
+        	margin-left: 20px;
+        	width: 165px;
+        	text-align: center;
+        	font-family: sans-serif;
+        	background-color: rgba(255, 255, 255);
+        }
+        input[type="submit"] {
+        	height: 30px;
+        	border-radius: 30px;
+        	padding-left: 10px;
+        	padding-right: 10px;
+        	font-size: 20px;
+        	margin-left: 20px;
+        	width: 100px;
+        	text-align: center;
+        	font-family: TikiIsland;
+        	background-color: rgba(255, 255, 255);
+        }
+        #gobutton {
+        	background: white;
+        	cursor: pointer;
+        }
+        #gobutton:hover {
+        	background: grey;
+        }
+        .cSlider {
+        	cursor: pointer;
+        }
+        #layering {
+        	cursor: pointer;
+        }
+        #colorLayerPicker {
+        	cursor: pointer;
+        }
+        #colorbutton {
+        	width: 300px;
+        }
+        #itemtext {
+        	width: 300px
+        }
+        #autocomplete {
+        	width: 500px;
+        }
+        .back {
+        	background: rgba(0, 0, 0, .50);
+        	padding: 10px;
+        	border-radius: 30px;
+        	margin-right: 10px;
+        	margin-bottom: 10px;
+        	display: inline-block;
+        }
+        .back1 {
+        	background: rgba(0, 0, 0, .50);
+        	display: inline-block;
+        	padding: 13px;
+        	border-radius: 30px;
+        }
+        .back,
+        .back1 {
+        	height: 125px;
+        	text-align: center;
+        }
+        .top {
+        	background: rgba(0, 0, 0, .50);
+        	padding: 10px;
+        	border-radius: 30px;
+        	margin-bottom: 15px;
+        	margin-top: 10px;
+        	display: inline-block;
+        	text-align: center;
+        }
+        #color {
+        	margin-left: 5px;
+        	margin-right: 5px;
+        	color: rgba(255, 255, 255);
+        	font-family: TikiIsland;
+        }
+        #colorslider {
+        	margin-top: 10px;
+        }
+        #c1,
+        #c2,
+        #c3,
+        #c4 {
+        	display: inline-block;
+        	width: 100px;
+        }
+        #bottom {
+        	background: rgba(0, 0, 0, .50);
+        	padding: 10px;
+        	border-radius: 30px;
+        	margin-top: 10px;
+        	display: inline-block;
+        	height: 190px;
+        	float: left;
+        	margin-right: 10px;
+        }
+        button[onclick] {
+        	width: 150px;
+        }
+        input[type="number"] {
+        	height: 30px;
+        	text-align: center;
+        	font-weight: bold;
+        	font-size: 20px;
+        	padding: 10px;
+        	border: 1px solid black;
+        	color: white;
+        	-moz-appearance: textfield;
+        	background: #7B3947;
+        	border-radius: 30px;
+        }
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+        	-webkit-appearance: none;
+        	margin: 0;
+        }
+        #boxes {
+        	width: 300px;
+        	height: 100px;
+        	overflow: auto;
+        	background-image: radial-gradient(circle farthest-corner at 92.3% 71.5%, rgba(227, 119, 162, 0.5) 0%, rgba(246, 172, 125, 0.5) 90%);
+        	resize: both;
+        }
+        .box {
+        	display: inline-block;
+        	width: 40px;
+        	background: black;
+        	color: white;
+        	font-size: 20px;
+        	cursor: pointer;
+        	padding-top: 10px;
+        	padding-bottom: 10px;
+        	transition: transform .1s;
+        	font-family: TikiIsland;
+        }
+        .box2 {
+        	display: inline-block;
+        	width: 40px;
+        	background: black;
+        	color: black;
+        	font-size: 20px;
+        	cursor: pointer;
+        	padding-top: 10px;
+        	padding-bottom: 10px;
+        	transition: transform .1s;
+        	font-family: TikiIsland;
+        }
+        .box:hover {
+        	transform: scale(1.2);
+        }
+        .box2:hover {
+        	transform: scale(1.2);
+        }
+        #palettebar,
+        #opencloseheader {
+        	width: 100%;
+        	color: white;
+        	padding-top: 5px;
+        	padding-bottom: 5px;
+        	box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.5);
+        	position: relative;
+        	z-index: 1;
+        	background-image: radial-gradient(circle farthest-corner at 92.3% 71.5%, rgba(227, 119, 162, 1) 0%, rgba(246, 172, 125, 1) 90%);
+        	font-family: tikiisland
+        }
+        #palettebar {
+        	cursor: pointer;
+        }
+        #opencloseheader {
+        	cursor: move;
+        }
+        #openclose {
+        	position: absolute;
+        	z-index: 2;
+        	box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.5);
+        }
+        @font-face {
+        	font-family: 'TikiIsland';
+        	font-style: normal;
+        	font-weight: 400;
+        	src: local('TikiIsland'), local('TikiIsland-Regular'), url(/Tiki-Island.woff) format('woff');
+        }
+        @font-face {
+        	font-family: 'CCDigitalDelivery';
+        	font-weight: bold;
+        	src: local('CCDigitalDelivery'), url(/CCDigitalDelivery.woff) format('woff');
+        }
