@@ -121,6 +121,7 @@
         	border-radius: 30px;
         	padding-left: 10px;
         	padding-right: 10px;
+			margin-bottom: 5px;
         	background: white;
         	border: 3px solid rgba(255, 255, 255, 0.5);
         	font-family: TikiIsland;
@@ -242,7 +243,7 @@
         	border-radius: 30px;
         	margin-top: 10px;
         	display: inline-block;
-        	height: 190px;
+        	height: 222px;
         	float: left;
         	margin-right: 10px;
         }
@@ -270,7 +271,7 @@
         	width: 300px;
         	height: 100px;
         	overflow: auto;
-        	background-image: radial-gradient(circle farthest-corner at 92.3% 71.5%, rgba(227, 119, 162, 0.5) 0%, rgba(246, 172, 125, 0.5) 90%);
+        	background-image: radial-gradient(circle farthest-corner at 92.3% 71.5%, rgb(85, 124, 147, 0.5) 0%, rgb(8, 32, 62, 0.5) 90%);
         	resize: both;
         }
         .box {
@@ -312,7 +313,7 @@
         	box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.5);
         	position: relative;
         	z-index: 1;
-        	background-image: radial-gradient(circle farthest-corner at 92.3% 71.5%, rgba(227, 119, 162, 1) 0%, rgba(246, 172, 125, 1) 90%);
+        	background-image: radial-gradient(circle farthest-corner at 92.3% 71.5%, #557c93 0%, #08203e 90%);
         	font-family: tikiisland
         }
         #palettebar {

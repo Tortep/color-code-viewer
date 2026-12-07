@@ -8,7 +8,7 @@
 <script src="https://unpkg.com/@popperjs/core@2/dist/umd/popper.min.js"></script>
 <script src="https://unpkg.com/tippy.js@6/dist/tippy-bundle.umd.js"></script>
 <div id='"lastupdated"'>
-<p id="updatedate" data-tippy-content="• Full item list updated for the month<br>• Color codes are now only positive">Last updated October 19, 2026</p>
+<p id="updatedate" data-tippy-content="• New 'Save' button that adds every layer to the corner textbox as loadable strings">Last updated December 7, 2026</p>
 </div>
 <div id='"creditscorner"'>
 <img id="credits" src="Mellow.png" data-tippy-content="CSS by PhosphorescentBloom<br>Maintained by Tortellini<br>Thanks to PhosphorescentBloom and Medic; James and Due for the help; and the original programmer(s) of this site<br><br>This site is not affliated with WildWorks, Animal Jam Classic, or any AJC fan group/server and is maintained by one person <small>(hi)</small> for the Animal Jam Classic community">
@@ -23,7 +23,9 @@
 Items are layered in this order:
 Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></div><br>
     <button id="quickGo">Load</button>
+    <button id="addto">Save</button>
     <button id="animate">Animate</button>
+    <br>
     <button id="printAnimation">Print</button>
 </div>
 <form>
@@ -291,6 +293,7 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
     var maxLayer = theLayer;
     $("#quickGo").on('click', function () {
         var quickList = $("#quickIn").val().split("\n");
+        $("#colorLayerPicker").empty();
         _layers = [];
         theLayer = 1;
         maxLayer = theLayer;
@@ -376,6 +379,10 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
         lastColor = color;
         $("#color").html(color);
         updateSliderVals();
+        _layers[theLayer].avtId = avatarId;
+        _layers[theLayer].catId = categoryId;
+        _layers[theLayer].accLa = layerId;
+        _layers[theLayer].c = color;
         let url = '/iconLayer/' + avatarId + '-' + categoryId + '-' + layerId;
         if (lastUrl !== -1) {
             copyToHistory([avatarId, categoryId, layerId, color, $("#autocomplete").val()]);
@@ -398,6 +405,19 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
         }
         updateSliderVals();
         return false;
+    });
+    $("#addto").on("click", function () {
+    var saved = [];
+    for (var i = 1; i < _layers.length; i++) {
+        var layer = _layers[i];
+            saved.push([
+                layer.avtId,
+                layer.catId,
+                layer.accLa,
+                layer.c
+            ].join("|"));
+    }
+        $("#quickIn").val(saved.join("\n"));
     });
     function updateSliderVals() {
         c1 = lastColor >>> 24 & 255;
