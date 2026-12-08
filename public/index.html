@@ -205,6 +205,7 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
     <div class="back1">
         <label for="avatarId">Color Code:</label>
         <input type="text" id="colorbutton" name="color" placeholder="Leave blank for a random color" value="" autocomplete="off">
+        <button id="next" type="button">→</button>
         <input id="gobutton" type="submit" value="Go!">
         <input type="checkbox" name="layering" id="layering" autocomplete="off"><span id="color"></span><select id="colorLayerPicker"></select>
         <br>
@@ -404,6 +405,15 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
         }
         updateSliderVals();
         return false;
+    });
+    $("#next").on("click", function () {
+        color = colors[colorOrder % colors.length];
+        colorOrder++;
+        lastColor = color;
+        $("#color").html(color);
+        updateSliderVals();
+        setLayerColor(theLayer, color);
+        paint(0);
     });
     $("#addto").on("click", function () {
     var saved = [];

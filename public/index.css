@@ -131,6 +131,10 @@
         button:hover {
         	background: grey;
         }
+		#next {
+			padding: 0px;
+			width: 40px;
+        }
         input[type="text"],
         #autocomplete {
         	height: 30px;
