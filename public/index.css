@@ -137,8 +137,9 @@
         	background: grey;
         }
 		#next {
-			padding: 0px;
-			width: 40px;
+			all: unset;
+			vertical-align: middle;
+			width: 50px;
         }
         input[type="text"],
         #autocomplete {
@@ -220,6 +221,7 @@
         }
         .back,
         .back1 {
+			vertical-align: top;
         	height: 125px;
         	text-align: center;
         }
