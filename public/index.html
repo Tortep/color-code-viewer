@@ -1084,13 +1084,8 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
                 if (itemMap[ui.item.label] !== undefined) {
                     item = items[itemMap[ui.item.label]];
                     var layering = $("#layering").get(0).checked;
-                    if (!layering) {
-                        $("select[name='avatarId']").val(1);
-                        $("select[name='categoryId']").val(25);
-                    }
                     $("input[name='layerId']").val(item.layerDefId);
                     $("input[name='color']").val(item.colors);
-                    $("input[type='submit']").trigger('click');
                     setTimeout(function () {
                         $("#autocomplete").select();
                     }, 300);
