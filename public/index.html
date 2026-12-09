@@ -407,8 +407,18 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
         return false;
     });
     $("#next").on("click", function () {
+        var color = $("#colorbutton").val();
+        if (color == "") {
+            color = allColors[parseInt((allColors.length) * Math.random())];
+        } else {
+            if (color.match(/,/)) {
+                colors = color.split(",");
+        } else {
+                colors = [color];
+            }
         color = colors[colorOrder % colors.length];
         colorOrder++;
+        }
         lastColor = color;
         $("#color").html(color);
         updateSliderVals();
