@@ -140,6 +140,7 @@
 			all: unset;
 			vertical-align: middle;
 			width: 50px;
+			cursor: pointer;
         }
         input[type="text"],
         #autocomplete {
