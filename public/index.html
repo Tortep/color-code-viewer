@@ -964,7 +964,7 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
     function refreshAllPalettes() {
         var _loc1_ = 0;
         _loc1_ = 1;
-        while(_loc1_ <= 10)
+        while(_loc1_ <= 30)
         {
             refreshLayerPalette(_loc1_);
             _loc1_++;
@@ -1023,7 +1023,7 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
         }
     }
     function setLayer(param1, param2, param3) {
-        if(param1 < 0 || param1 > 10) { return; }
+        if(param1 < 0 || param1 > 30) { return; }
         if(param2)
         {
             if(_layers[param1] == null)
