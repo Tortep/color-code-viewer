@@ -201,7 +201,7 @@
 		label[for="layering"],
 		label[for="sortOrder"] {
         	color: rgb(255, 255, 255);
-        	font-size: 16px;
+        	font-size: 18px;
         	font-family: TikiIsland;
 		}
         #colorLayerPicker {
@@ -258,6 +258,7 @@
         	margin-right: 5px;
         	color: rgba(255, 255, 255);
         	font-family: TikiIsland;
+			font-size: 18px;
         }
         #colorslider {
         	margin-top: 10px;
