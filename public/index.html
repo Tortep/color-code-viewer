@@ -208,7 +208,10 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
             <img src="next.png" width=60px>
         </button>
         <input id="gobutton" type="submit" value="Go!">
-        <input type="checkbox" name="layering" id="layering" autocomplete="off" data-tippy-content="Check this box to add the selection as a new layer. Leave unchecked to replace active layer with current selection"><span id="color"></span><select id="colorLayerPicker"></select>
+        <label for="layering"><input type="checkbox" name="layering" id="layering" autocomplete="off" data-tippy-content="Check this box to add the selection as a new layer. Leave unchecked to replace active layer with current selection">Add as new layer</label>
+        <label for="sortOrder"><input type="checkbox" id="sortOrder" checked autocomplete="off">Toggle in-game layering</label>
+        <span id="color"></span>
+        <select id="colorLayerPicker"></select>
         <br>
         <br>
         <div id="colorslider">
@@ -564,21 +567,17 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
             _lastFrame = param1;
             _lastHFlip = param2;
 
-            _loc6_ = 1;
-            while(_loc6_ < _layers.length)
+            var order = paintOrder();
+            for (var oi = 0; oi < order.length; oi++)
             {
-                _loc4_ = _layers[_loc6_];
-                if(_loc4_ != null)
-                {
-                    if (_loc4_.o == undefined) {
-                        setTimeout(function () {
-                            paint(param1, param2, param3);
-                        }, 100);
-                        return;
-                    }
-                    paintFrame(_loc4_.o,param1,_loc4_.pal,param2);
+                _loc4_ = _layers[order[oi]];
+                if (_loc4_.o == undefined) {
+                    setTimeout(function () {
+                        paint(param1, param2, param3);
+                    }, 100);
+                    return;
                 }
-                _loc6_++;
+                paintFrame(_loc4_.o,param1,_loc4_.pal,param2);
             }
             _loc5_ = true;
             if(param2)
@@ -1063,6 +1062,24 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
             b: c >>> 0  & 255
         }
     }
+    // sorter
+    var gameOrder = [1, 2, 3, 5, 4, 6, 7, 8];
+    var order = {};
+    gameOrder.forEach(function (id, rank) { order[id] = rank; });
+    var itemType = {};
+    function layerPriority(layer) {
+        var lid = itemType[String(layer.accLa)];
+        return (lid !== undefined && order[lid] !== undefined) ? order[lid] : gameOrder.length;
+    }
+    function paintOrder() {
+        var slots = [];
+        for (var i = 1; i < _layers.length; i++) { if (_layers[i] != null) slots.push(i); }
+        var sort = document.getElementById("sortOrder");
+        if (sort && !sort.checked) { return slots; }
+        slots.sort(function (a, b) { return (layerPriority(_layers[a]) - layerPriority(_layers[b])) || (a - b); });
+        return slots;
+    //
+    }
     var items;
     var itemMap = {};
     /* Auto complete / item information */
@@ -1077,6 +1094,9 @@ Legs→Tail→Body→Neck→Head" id="quickIn" cols="60" rows="5"></textarea></d
             }
             if (items[key].name !== undefined) {
                 itemMap[items[key].name] = key;
+            }
+            if (items[key].layerDefId !== undefined) {
+                itemType[String(items[key].layerDefId)] = parseInt(items[key].layerId);
             }
         }
         allColors.push("105");
