@@ -206,10 +206,7 @@
             <img src="next.png" width=60px>
         </button>
         <input id="gobutton" type="submit" value="Go!">
-        <label for="layering"><input type="checkbox" name="layering" id="layering" autocomplete="off" data-tippy-content="Check this box to add the selection as a new layer. Leave unchecked to replace active layer with current selection">Add as new layer</label>
-        <label for="sortOrder"><input type="checkbox" id="sortOrder" checked autocomplete="off">Toggle in-game layering</label>
         <span id="color"></span>
-        <select id="colorLayerPicker"></select>
         <br>
         <br>
         <div id="colorslider">
@@ -218,6 +215,11 @@
             <input type="number" min="0" max="255" id="c3" class="cSlider" autocomplete="off">
             <input type="number" min="0" max="255" id="c4" class="cSlider" autocomplete="off">
         </div>
+    </div>
+    <div class="back2">
+        <label for="layering"><input type="checkbox" name="layering" id="layering" autocomplete="off" data-tippy-content="Check this box to add the selection as a new layer. Leave unchecked to replace active layer with current selection">Add as new layer</label>
+        <select id="colorLayerPicker"></select><br>
+        <label for="sortOrder"><input type="checkbox" id="sortOrder" checked autocomplete="off">Toggle in-game layering</label>
     </div>
     </div>
 </form>
