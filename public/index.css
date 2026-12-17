@@ -360,6 +360,10 @@
         	z-index: 2;
         	box-shadow: 3px 5px 10px rgba(0, 0, 0, 0.5);
         }
+		.togglecolors {
+			position: absolute;
+			right: 5px;
+		}
         @font-face {
         	font-family: 'TikiIsland';
         	font-style: normal;
